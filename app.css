@@ -278,6 +278,7 @@ img{display:block}
 .ctl{position:absolute;z-index:5}
 .ctl .lb{position:absolute;color:#fff;white-space:nowrap;text-shadow:0 3px 8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.25,.1,.25,1)}
 .ctl .lb.on{opacity:1}
+.cv-l .ctl .lb{opacity:1} /* landscape: labels always shown (Monic 2026-12-16) */
 .cv-p .ctl .lb,.cv-l .ctl .lb{font-size:25px;line-height:30px;font-weight:860}
 .cv-m .ctl .lb{font-size:13px;line-height:16px;font-weight:700;text-shadow:0 1.22px 1.22px rgba(0,0,0,.7)}
 .cbtn{position:absolute;border-radius:50%;background:rgba(227,227,227,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
