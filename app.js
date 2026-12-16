@@ -306,7 +306,7 @@ const gridOn = () => S.mode === 'grid' || S.mode === 'gh';
 
 let photoHold = 0;
 // Coordinates / Grid Size labels: shown for 3s each time the detection screen is entered (both),
-// and again for 3s whenever Grid Size is opened or a size is picked (Grid Size only); Monic 2026-12-16
+// and both again for 3s whenever either button (Coordinates, or any Grid Size key) is pressed; Monic 2026-12-16
 const LB = { c: false, g: false }, lbT = {}; let lastScr = null;
 function applyLbl() { all('.detect .ctl').forEach(c => { c.querySelector('.lc0').classList.toggle('on', LB.c); c.querySelector('.lg0').classList.toggle('on', LB.g); }); }
 function flashLbl(...ks) { ks.forEach(k => { LB[k] = true; clearTimeout(lbT[k]); lbT[k] = setTimeout(() => { LB[k] = false; applyLbl(); }, 3000); }); applyLbl(); }
@@ -493,13 +493,13 @@ document.addEventListener('click', ev => {
     case 'con': S.con = v; break;
     case 'dd': S.dd = !S.dd; break;
     case 'mode': S.mode = v; S.dd = false; break;
-    case 'coord': S.coord = !S.coord; break;
+    case 'coord': S.coord = !S.coord; flashLbl('c', 'g'); break;
     case 'size':
+      flashLbl('c', 'g');
       if (S.rep) return; // the report is final: size stays at the one it was made with
       // picking a size closes the control in one motion: the chosen letter slides straight back onto the button
       if (!S.gsOpen) { S.gsOpen = true; }
       else { photoHold = Date.now() + 340; S.size = v; S.gsOpen = false; }
-      flashLbl('g');
       break;
     // once a report exists the treatments can't be edited, so this button goes straight to the report
     case 'rec': if (S.rep) { S.scr = 'report'; break; } S.scr = 'treat'; resetScroll('.treat .list'); break;
