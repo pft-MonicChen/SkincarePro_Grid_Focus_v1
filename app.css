@@ -410,7 +410,7 @@ img{display:block}
 .cv-p .treat .ttl{position:absolute;left:80px;top:203px}
 .cv-p .treat .ttl b{font-size:58px;line-height:70px}
 .cv-p .treat .ttl span{font-size:26px;line-height:31px;margin-top:2px}
-.cv-p .treat .chips{left:80px;top:366px;max-width:1280px}
+.cv-p .treat .chips{left:80px;right:0;top:366px;max-width:none;padding-right:80px}
 .cv-p .treat .rc{left:80px;top:456px;width:1280px;height:31px;font-size:26px}
 .cv-p .treat .list{left:0;top:517px;width:1440px;height:1235px;padding:0 80px 50px}
 .cv-p .treat .grid{grid-template-columns:1fr 1fr;gap:24px}
@@ -428,7 +428,7 @@ img{display:block}
 .cv-l .treat .ttl{position:absolute;left:160px;top:181px}
 .cv-l .treat .ttl b{font-size:58px;line-height:70px}
 .cv-l .treat .ttl span{font-size:26px;line-height:31px;margin-top:2px}
-.cv-l .treat .chips{left:160px;top:344px;max-width:1600px}
+.cv-l .treat .chips{left:160px;right:0;top:344px;max-width:none;padding-right:160px}
 .cv-l .treat .rc{left:160px;top:434px;width:1600px;height:31px;font-size:26px}
 .cv-l .treat .list{left:0;top:495px;width:1920px;height:777px;padding:0 160px 50px}
 .cv-l .treat .grid{grid-template-columns:1fr 1fr;gap:24px}
@@ -446,7 +446,7 @@ img{display:block}
 .cv-m .treat .ttl{position:absolute;left:16px;top:130px;width:382px}
 .cv-m .treat .ttl b{font-size:30px;line-height:36px}
 .cv-m .treat .ttl span{font-size:16px;line-height:19px;margin-top:2px}
-.cv-m .treat .chips{left:16px;top:247px;max-width:382px}
+.cv-m .treat .chips{left:16px;right:0;top:247px;max-width:none;padding-right:16px}
 .cv-m .treat .rc{left:16px;top:295px;width:382px;height:19px;font-size:16px}
 .cv-m .treat .list{left:0;top:326px;width:414px;height:477px;padding:0 16px 20px}
 .cv-m .treat .grid{grid-template-columns:1fr;gap:8px}
