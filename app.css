@@ -150,14 +150,14 @@ img{display:block}
 .cv-p .cs .agree,.cv-l .cs .agree{left:143px;top:1202px;width:864px;height:77px;font-size:40px}
 /* mobile consent: Figma consent_m 18317:258152 (342 x 941). The card is taller than the screen, so it scrolls inside; the close button stays put */
 .cv-m .cs{left:36px;top:155px;width:342px;height:590px;border-radius:6px;overflow:hidden}
-.cv-m .cs .sc{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cv-m .cs .sc{position:absolute;left:0;top:93px;width:342px;height:430px;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .cv-m .cs .sc::-webkit-scrollbar{display:none}
-.cv-m .cs .ct{position:relative;height:829px}
+.cv-m .cs .ct{position:relative;height:649px}
 .cv-m .cs .cta{position:absolute;left:0;top:523px;width:342px;height:67px;background:#fff;z-index:2}
 .cv-m .cs .x{left:296px;top:14px;width:40px;height:40px;z-index:2}
 .cv-m .cs h3{left:18px;top:52px;width:303px;font-size:22px;line-height:26px;color:#333;font-family:var(--sf)}
-.cv-m .cs .lead{left:18px;top:93px;width:303px;font-size:13px;line-height:18px;font-weight:500;color:#333;font-family:var(--sf)}
-.cv-m .cs .major{position:absolute;left:18px;top:383px;width:303px;height:232px;background:#f8e3eb;border-radius:6px;overflow:hidden}
+.cv-m .cs .lead{left:18px;top:0;width:303px;font-size:13px;line-height:18px;font-weight:500;color:#333;font-family:var(--sf)}
+.cv-m .cs .major{position:absolute;left:18px;top:290px;width:303px;height:232px;background:#f8e3eb;border-radius:6px;overflow:hidden}
 .cv-m .cs .major .bar{position:absolute;left:290px;top:22px;width:3px;height:40px;border-radius:2px;background:#a5a5a5;z-index:1}
 .cv-m .cs .major .pk{position:absolute;left:12px;top:22px;width:279px;height:188px;background:#f8e3eb;border-radius:4px;overflow:hidden}
 .cv-m .cs .major .in::-webkit-scrollbar{display:none}
@@ -165,10 +165,11 @@ img{display:block}
 .cv-m .cs .major b{display:block;font-size:14px;line-height:17px;font-weight:400;margin-bottom:8px}
 .cv-m .cs .major b strong{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .cv-m .cs .major p{font-size:14px;line-height:17px;font-weight:300}
-.cv-m .cs .chk{position:absolute;left:19px;top:634px;width:303px;display:flex;gap:5px;font-size:13px;line-height:18px;font-weight:300;color:#000;text-align:left;font-family:var(--sf)}
+.cv-m .cs .chk{position:absolute;left:19px;top:541px;width:303px;display:flex;gap:5px;font-size:13px;line-height:18px;font-weight:300;color:#333;text-align:left;font-family:var(--sf)}
 .cv-m .cs .chk span.b{flex:none;width:18px;height:18px;border-radius:3px;border:1px solid #0075ff;background:#0075ff;display:flex;align-items:center;justify-content:center;margin-top:1px;box-sizing:border-box}
 .cv-m .cs .chk.off span.b{background:#fff;border-color:#999}
 .cv-m .cs .chk.off span.b svg{display:none}
+.cv-m .cs .chk .pp{color:#f23b77;text-decoration:underline}
 .cv-m .cs .agree{left:40px;top:13px;width:262px;height:41px;font-size:14px;font-weight:500;text-transform:none;border-radius:3px;border:1px solid #212529;font-family:var(--sf)}
 .cv-m .cs .agree.dis{opacity:.35;pointer-events:none}
 
