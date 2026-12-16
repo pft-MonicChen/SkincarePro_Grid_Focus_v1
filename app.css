@@ -149,26 +149,27 @@ img{display:block}
 .cv-p .cs .pink p,.cv-l .cs .pink p{font-size:30px;line-height:40px}
 .cv-p .cs .agree,.cv-l .cs .agree{left:143px;top:1202px;width:864px;height:77px;font-size:40px}
 /* mobile consent: Figma consent_m 18317:258152 (342 x 941). The card is taller than the screen, so it scrolls inside; the close button stays put */
-.cv-m .cs{left:36px;top:54px;width:342px;height:825px;border-radius:6px;overflow:hidden}
+.cv-m .cs{left:36px;top:155px;width:342px;height:590px;border-radius:6px;overflow:hidden}
 .cv-m .cs .sc{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .cv-m .cs .sc::-webkit-scrollbar{display:none}
-.cv-m .cs .ct{position:relative;height:961px}
+.cv-m .cs .ct{position:relative;height:829px}
+.cv-m .cs .cta{position:absolute;left:0;top:523px;width:342px;height:67px;background:#fff;z-index:2}
 .cv-m .cs .x{left:296px;top:14px;width:40px;height:40px;z-index:2}
 .cv-m .cs h3{left:18px;top:52px;width:303px;font-size:22px;line-height:26px;color:#333;font-family:var(--sf)}
-.cv-m .cs .lead{left:18px;top:101px;width:274px;font-size:14px;line-height:17px;font-weight:800;color:#333;font-family:var(--sf)}
-.cv-m .cs .major{position:absolute;left:18px;top:464px;width:303px;height:274px;background:#f8e3eb;border-radius:6px;overflow:hidden}
-.cv-m .cs .major .bar{position:absolute;left:294px;top:22px;width:3px;height:40px;border-radius:2px;background:#a5a5a5;z-index:1}
-.cv-m .cs .major .pk{position:absolute;left:13px;top:22px;width:274px;height:235px;background:#f8e3eb;border-radius:4px;overflow:hidden}
+.cv-m .cs .lead{left:18px;top:93px;width:303px;font-size:13px;line-height:18px;font-weight:500;color:#333;font-family:var(--sf)}
+.cv-m .cs .major{position:absolute;left:18px;top:383px;width:303px;height:232px;background:#f8e3eb;border-radius:6px;overflow:hidden}
+.cv-m .cs .major .bar{position:absolute;left:290px;top:22px;width:3px;height:40px;border-radius:2px;background:#a5a5a5;z-index:1}
+.cv-m .cs .major .pk{position:absolute;left:12px;top:22px;width:279px;height:188px;background:#f8e3eb;border-radius:4px;overflow:hidden}
 .cv-m .cs .major .in::-webkit-scrollbar{display:none}
-.cv-m .cs .major .in{position:absolute;left:12px;top:0;width:250px;height:235px;scrollbar-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#1a1a1c;font-family:var(--sf)}
-.cv-m .cs .major b{display:block;font-size:14px;line-height:17px;font-weight:400;margin-bottom:9px}
-.cv-m .cs .major b strong{font-weight:700}
+.cv-m .cs .major .in{position:absolute;left:0;top:0;width:250px;height:188px;scrollbar-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#1a1a1c;font-family:var(--sf)}
+.cv-m .cs .major b{display:block;font-size:14px;line-height:17px;font-weight:400;margin-bottom:8px}
+.cv-m .cs .major b strong{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .cv-m .cs .major p{font-size:14px;line-height:17px;font-weight:300}
-.cv-m .cs .chk{position:absolute;left:19px;top:760px;width:303px;display:flex;gap:5px;font-size:13px;line-height:18px;font-weight:300;color:#000;text-align:left;font-family:var(--sf)}
+.cv-m .cs .chk{position:absolute;left:19px;top:634px;width:303px;display:flex;gap:5px;font-size:13px;line-height:18px;font-weight:300;color:#000;text-align:left;font-family:var(--sf)}
 .cv-m .cs .chk span.b{flex:none;width:18px;height:18px;border-radius:3px;border:1px solid #0075ff;background:#0075ff;display:flex;align-items:center;justify-content:center;margin-top:1px;box-sizing:border-box}
 .cv-m .cs .chk.off span.b{background:#fff;border-color:#999}
 .cv-m .cs .chk.off span.b svg{display:none}
-.cv-m .cs .agree{left:40px;top:888px;width:259px;height:39px;font-size:14px;font-weight:500;text-transform:none;border-radius:3px;border:1px solid #212529;font-family:var(--sf)}
+.cv-m .cs .agree{left:40px;top:13px;width:262px;height:41px;font-size:14px;font-weight:500;text-transform:none;border-radius:3px;border:1px solid #212529;font-family:var(--sf)}
 .cv-m .cs .agree.dis{opacity:.35;pointer-events:none}
 
 /* hint dot (same as V1) */
@@ -274,9 +275,10 @@ img{display:block}
 .cv-m .dd .it i{width:10px;height:10px}
 /* controls */
 .ctl{position:absolute;z-index:5}
-.ctl .lb{position:absolute;color:#fff;white-space:nowrap;text-shadow:0 3px 8px rgba(0,0,0,.6)}
+.ctl .lb{position:absolute;color:#fff;white-space:nowrap;text-shadow:0 3px 8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.25,.1,.25,1)}
+.ctl .lb.on{opacity:1}
 .cv-p .ctl .lb,.cv-l .ctl .lb{font-size:25px;line-height:30px;font-weight:860}
-.cv-m .ctl .lb{font-size:13px;line-height:16px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cv-m .ctl .lb{font-size:13px;line-height:16px;font-weight:700;text-shadow:0 1.22px 1.22px rgba(0,0,0,.7)}
 .cbtn{position:absolute;border-radius:50%;background:rgba(227,227,227,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
 .cbtn img{width:100%;height:100%}
 .cbtn.on{background:#000}
@@ -285,7 +287,7 @@ img{display:block}
 /* the black dot belongs to the chosen letter, so dot and letter always travel together */
 .gs .knob{display:none!important;position:absolute;z-index:1;border-radius:50%;background:#000;transition:transform var(--gd) var(--ez),background .2s;will-change:transform}
 .gs .k{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;cursor:pointer;transition:transform var(--gd) var(--ez),opacity var(--gd) var(--ez);will-change:transform,opacity}
-.gs .lb{transition:transform var(--gd) var(--ez);will-change:transform}
+.gs .lb{transition:transform var(--gd) var(--ez),opacity .45s var(--ez);will-change:transform,opacity}
 .gs.open .k{transition:transform var(--gd) var(--ez),opacity .22s var(--ez) .1s}
 .gs:not(.open) .k{transition:transform var(--gd) var(--ez),opacity .12s linear}
 .ctl.dis .cbtn,.ctl.dis .gs .knob,.ctl.dis .gs .k.on{background:#8e8e93!important}
@@ -295,8 +297,10 @@ img{display:block}
 .detect.locked .ph svg polygon{cursor:default}
 .ctl.dis .gs .bg{opacity:0!important}
 .ctl.dis .cbtn,.ctl.dis .gs .k{pointer-events:none;cursor:default}
-.cv-p .gs .k,.cv-l .gs .k,.cv-p .gs .knob,.cv-l .gs .knob{width:99px;height:99px}
-.cv-p .gs .k,.cv-l .gs .k{font-size:32px}
+.cv-p .gs .k,.cv-p .gs .knob{width:99px;height:99px}
+.cv-p .gs .k{font-size:32px}
+.cv-l .gs .k,.cv-l .gs .knob{width:74px;height:74px}
+.cv-l .gs .k{font-size:24px}
 .cv-m .gs .k,.cv-m .gs .knob{width:36px;height:36px}
 .cv-m .gs .k{font-size:14px}
 /* panel */
