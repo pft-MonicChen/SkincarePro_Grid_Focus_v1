@@ -491,7 +491,10 @@ document.addEventListener('click', ev => {
     case 'mchk': S.mchk = !S.mchk; break;
     case 'agree': S.consent = false; render(); startTake(); return;
     case 'tback': stopTake(); S.scr = 'landing'; break;
-    case 'back': S.enl = null; if ((S.scr === 'report' || S.scr === 'share') && S.rep) { S.size = S.rep.size; S.gsOpen = false; } S.scr = BACK[S.scr] || 'landing'; break;
+    case 'back': S.enl = null; if ((S.scr === 'report' || S.scr === 'share') && S.rep) { S.size = S.rep.size; S.gsOpen = false; } S.scr = BACK[S.scr] || 'landing';
+      // coming back to Detection always starts on Overview with the concern column at the top (Monic 2026-12-17)
+      if (S.scr === 'detect') { S.con = 'overall'; all('.detect .ccl').forEach(el => { el.scrollTop = 0; }); }
+      break;
     case 'home': stopTake(); S = fresh(); break;
     case 'con': S.con = v; break;
     case 'dd': S.dd = !S.dd; break;
