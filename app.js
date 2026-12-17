@@ -88,7 +88,8 @@ function sbar(cv, dark) {
   return `<div class="sb ip" ${dark === 'w' ? 'style="background:#fff"' : ''}><span class="t">11:18<i>AM</i><u>TUE MAR 7</u></span><span class="r">${wifi('#000', 1)}<span>69%</span>${batt('#000', 1)}</span></div>`;
 }
 const HB = { p: [[45, 47, 99, 99], [1296, 47, 100, 101]], l: [[45, 46, 80, 80], [1795, 46, 80, 81]], m: [[12, 66, 36, 36], [366, 66, 36, 37]] };
-const hbtns = cv => `<button class="hb tap" data-act="back" ${ab(...HB[cv][0])}><img src="${A}btn_skincarepro_back.png" alt="Back"></button><button class="hb tap" data-act="home" ${ab(...HB[cv][1])}><img src="${A}btn_y4b_skincarecm_home_blk.png" alt="Home"></button>`;
+// plain = white-header pages (Recommendation, Report): glyph-only back/home per Figma header 18284:22124 (Monic 2026-12-17)
+const hbtns = (cv, plain) => `<button class="hb tap" data-act="back" ${ab(...HB[cv][0])}><img src="${A}${plain ? 'btn_skincarepro_back_plain.svg' : 'btn_skincarepro_back.png'}" alt="Back"></button><button class="hb tap" data-act="home" ${ab(...HB[cv][1])}><img src="${A}${plain ? 'btn_y4b_skincarecm_home_plain.svg' : 'btn_y4b_skincarecm_home_blk.png'}" alt="Home"></button>`;
 const header = cv => `<div class="hdr"><div class="brand"><img src="${A}img_skincarepro_landing_logo.png" alt="PERFECT"><div>${cv === 'm' ? 'Kimberly Wong | Las Vegas' : 'Kimberly Wong | Time Square'}</div></div></div>`;
 const checkSvg = `<svg viewBox="0 0 14 14"><path d="M3 7.3l2.6 2.6L11 4.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // crop an image the way Figma's image transform does: (sx, sy) offset and (sw, sh) visible fraction
@@ -220,7 +221,7 @@ function treat(cv) {
   const chips = `<div class="chips"><button class="chip tap" data-act="filt" data-v="all">All</button><span class="dvd"></span>${CS.slice(1).map(c => `<button class="chip tap" data-act="filt" data-v="${c}"><i style="background:${CC[c]}"></i><span class="cl" data-c="${c}"></span></button>`).join('')}</div>`;
   const cards = LIST.map(([k, c, m], i) => { const t = TR[k]; return `<div class="tc tap" data-act="tsel" data-v="${i}" data-c="${c || ''}" data-k="${k}"><div class="im"><img src="${A}${t[2]}.jpg" alt=""></div><div class="if"><div class="nm">${t[0]}</div><div class="dsc">${t[1]}</div>${m ? `<div class="mt">${m}</div>` : ''}</div><span class="ck">${checkSvg}</span></div>`; }).join('');
   return `<section class="screen treat wp white" data-s="treat">
-    ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv)}
+    ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv, true)}
     <div class="ttl"><b>Recommended Treatments</b><span>Suggested for this patient</span></div>
     ${chips}
     <div class="rc"><span class="n"></span><span class="sa tap" data-act="selall"></span></div>
@@ -254,7 +255,7 @@ function report(cv) {
       <img class="pwb" src="${A}img_powered_by_en_blk.png" alt="Powered by PERFECT">
       <div style="height:${M ? 76 : 168}px"></div>
     </div>
-    ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv)}
+    ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv, true)}
     ${nav('report')}
     <div class="enlg" data-act="enlx"><button class="x tap" data-act="enlx"><img src="${A}btn_skincarepro_db_x_wht.png" alt="Close"></button><div class="big" data-act="noop">${crop(ew[0], ew[1], '', .046, .038, .852, .852, 'crop ebig')}</div></div>
   </section>`;
