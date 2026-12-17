@@ -47,11 +47,11 @@ const LIST = [['GM', 'pore', 'Matched: Pore'], ['UE', 'wrinkle', 'Matched: Wrink
 const RULE = { UE: 'Recommended for Wrinkle score 0–4', FB: 'Recommended for Wrinkle score 3–6', ERF: 'Recommended for Wrinkle score 0–4', GM: 'Recommended for Pore score 0–4', SB: 'Recommended for Pore score 0–4' };
 const REP = {
   overall: ['Skin Overview', 'Your skin shows a balanced overall condition, with some areas that could benefit from consistent care to maintain a healthy-looking complexion.',
-    [['UE', 'Recommended for Wrinkle score 0–4'], ['FB', 'Recommended for Wrinkle score 3–6'], ['ERF', 'Recommended for Wrinkle score 0–4'], ['GM', 'Recommended for Pore score 0–4'], ['SB', 'Recommended for Spots score 0–4']]],
+    [['UE', 'Recommended for Wrinkle score 0–4'], ['FB', 'Recommended for Wrinkle score 3–6'], ['ERF', 'Recommended for Wrinkle score 0–4'], ['GM', 'Recommended for Pore score 0–4'], ['SB', 'Recommended for Spot score 0–4']]],
   pore: ['Pore', 'Pores are moderately visible, with some room for improvement. Consistent skincare can help maintain a smoother-looking complexion.',
-    [['GM', 'Recommended for Pore score 0–4'], ['SB', 'Recommended for Spots score 0–4']]],
+    [['GM', 'Recommended for Pore score 0–4'], ['SB', 'Recommended for Spot score 0–4']]],
   spot: ['Spot', 'Some visible spots and uneven pigmentation are present. Your skin may benefit from consistent care to help maintain a clearer and more even-looking complexion.',
-    [['SB', 'Recommended for Spots score 0–4']]],
+    [['SB', 'Recommended for Spot score 0–4']]],
   wrinkle: ['Wrinkle', 'Very few visible wrinkles are detected, indicating a smooth and youthful-looking appearance with minimal signs of fine lines.', []],
   eyebag: ['Eyebag', 'Mild puffiness is visible under the eyes. Good rest and gentle eye care can help the under-eye area look smoother and more refreshed.', []],
   moisture: ['Moisture', 'Hydration varies across the face, with drier areas on the forehead. Regular moisturizing can help keep skin supple and comfortable.', []],
