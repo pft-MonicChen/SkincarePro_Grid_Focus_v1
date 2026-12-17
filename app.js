@@ -370,7 +370,7 @@ function render() {
     const pill = sec.querySelector('.lg .pill'); pill.textContent = CN[S.con]; pill.style.background = CC[S.con];
     sec.querySelector('.dd').classList.toggle('on', S.dd);
     sec.querySelectorAll('.dd .it').forEach(it => it.classList.toggle('sel', it.dataset.v === S.mode));
-    const ctl = sec.querySelector('.ctl'); ctl.classList.toggle('dis', !gridOn());
+    const ctl = sec.querySelector('.ctl'); ctl.style.display = gridOn() ? '' : 'none'; // a button that can't be tapped is hidden, not greyed: Original / Heatmap hide both (Monic 2026-12-17)
     // once a report exists Grid Size can't change, so it is hidden and Coordinates drops into its spot (Monic 2026-12-17)
     ctl.querySelector('.gs').style.display = S.rep ? 'none' : '';
     { const dy = S.rep ? g.c[1] - d.cb[1] : 0; ctl.querySelector('.cbtn').style.top = (d.cb[1] + dy) + 'px'; ctl.querySelector('.lc0').style.top = (d.cl[1] + dy) + 'px'; }
@@ -514,7 +514,7 @@ document.addEventListener('click', ev => {
     case 'home': stopTake(); S = fresh(); break;
     case 'con': S.con = v; break;
     case 'dd': S.dd = !S.dd; break;
-    case 'mode': S.mode = v; S.dd = false; break;
+    case 'mode': S.mode = v; S.dd = false; if (!gridOn()) S.gsOpen = false; break;
     case 'coord': S.coord = !S.coord; flashLbl('c', 'g'); break;
     case 'size':
       flashLbl('c', 'g');
