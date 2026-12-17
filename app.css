@@ -407,6 +407,10 @@ img{display:block}
 .tc .if{flex:1;min-width:0;display:flex;flex-direction:column}
 .tc .nm{font-weight:600}
 .tc .dsc,.tc .mt{font-weight:500;color:var(--mute)}
+/* All tab merged Matched line: max 2 lines, card grows so nothing is cut (Monic 2026-12-17) */
+.tc.multi .mt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-p .tc.multi,.cv-l .tc.multi{height:auto;min-height:240px}
+.cv-m .tc.multi{height:auto;min-height:132px}
 .ck{position:absolute;border-radius:50%;background:#fff;border:2px solid #c7c7cc;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
 .ck svg{opacity:0;transition:opacity .15s}
 .tc.on .ck{background:var(--blue);border-color:var(--blue)}

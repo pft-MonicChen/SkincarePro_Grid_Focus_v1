@@ -405,11 +405,13 @@ function render() {
     sec.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', c.dataset.v === S.filt));
     { const row = sec.querySelector('.chips'), on = row.querySelector('.chip.sel'); if (on && row.scrollWidth > row.clientWidth && (on.offsetLeft - row.offsetLeft < row.scrollLeft || on.offsetLeft - row.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollTo({ left: Math.max(0, on.offsetLeft - row.offsetLeft - 16), behavior: 'smooth' }); }
     sec.querySelectorAll('.cl').forEach(c => { c.textContent = CN[c.dataset.c] + ' ' + f1(avg(c.dataset.c)); });
-    sec.querySelectorAll('.tc').forEach(t => { const i = +t.dataset.v; t.style.display = vis.includes(i) ? '' : 'none'; t.classList.toggle('on', S.sel.has(i)); });
+    sec.querySelectorAll('.tc').forEach(t => { const i = +t.dataset.v; t.style.display = vis.includes(i) ? '' : 'none'; t.classList.toggle('on', tOn(i));
+      const cs = MATCH_ALL[keyOf(i)], multi = S.filt === 'all' && cs.length > 1, mt = t.querySelector('.mt');
+      t.classList.toggle('multi', multi); if (mt) mt.textContent = multi ? 'Matched: ' + cs.map(c => CN[c]).join(', ') : LIST[i][2]; });
     sec.classList.toggle('isempty', !vis.length); sec.querySelector('.empty .en').textContent = CN[S.filt] || '';
-    const n = sec.querySelector('.rc .n'), k = S.sel.size;
+    const n = sec.querySelector('.rc .n'), k = selCount();
     n.textContent = k ? `${k} treatment${k > 1 ? 's' : ''} selected` : 'No treatments selected'; n.classList.toggle('has', !!k);
-    const sa = sec.querySelector('.rc .sa'); const allOn = vis.length && vis.every(i => S.sel.has(i));
+    const sa = sec.querySelector('.rc .sa'); const allOn = vis.length && vis.every(tOn);
     sa.textContent = allOn ? 'Clear all' : 'Select all'; sa.style.visibility = vis.length ? '' : 'hidden';
   });
   // report: everything comes from the snapshot taken at View Report, so it never changes afterwards
@@ -437,11 +439,19 @@ function render() {
   all('.share .sph .bko').forEach(v => { v.innerHTML = bkPolys(z, R.black); });
 }
 function snap() { const a = {}; CS.forEach(c => { a[c] = avg(c); }); return { size: S.size, avg: a, black: [...B(S.size)], sel: [...S.sel].sort((x, y) => x - y) }; }
+// a treatment counts once however many concerns it matched (PM 2026-12-17)
+const keyOf = i => LIST[i][0];
+const tOn = i => S.filt === 'all' ? [...S.sel].some(j => keyOf(j) === keyOf(i)) : S.sel.has(i);
+const tDrop = i => { [...S.sel].forEach(j => { if (keyOf(j) === keyOf(i)) S.sel.delete(j); }); };
+const selCount = () => new Set([...S.sel].map(keyOf)).size;
+// All tab: merged Matched line lists concern names only, comma separated (Monic 2026-12-17)
+const MATCH_ALL = {};
+LIST.forEach(([k, c]) => { (MATCH_ALL[k] = MATCH_ALL[k] || []).includes(c) || MATCH_ALL[k].push(c); });
 function visibleIdx() {
   const out = [], seen = new Set();
   LIST.forEach(([k, c], i) => {
-    if (S.filt === 'all') { out.push(i); return; }
-    if (c === S.filt && !seen.has(k)) { seen.add(k); out.push(i); }
+    // All: one card per treatment, even when several concerns match it (PM 2026-12-17)
+    if ((S.filt === 'all' || c === S.filt) && !seen.has(k)) { seen.add(k); out.push(i); }
   });
   return out;
 }
@@ -517,8 +527,8 @@ document.addEventListener('click', ev => {
     case 'rec': if (S.rep) { S.scr = 'report'; break; } S.scr = 'treat'; resetScroll('.treat .list'); break;
     case 'retake': startTake(); return;
     case 'filt': S.filt = v; resetScroll('.treat .list'); break;
-    case 'tsel': { const i = +v; S.sel.has(i) ? S.sel.delete(i) : S.sel.add(i); break; }
-    case 'selall': { const vis = visibleIdx(); const allOn = vis.every(i => S.sel.has(i)); vis.forEach(i => allOn ? S.sel.delete(i) : S.sel.add(i)); break; }
+    case 'tsel': { const i = +v; if (S.filt === 'all') tOn(i) ? tDrop(i) : S.sel.add(i); else S.sel.has(i) ? S.sel.delete(i) : S.sel.add(i); break; }
+    case 'selall': { const vis = visibleIdx(), all = S.filt === 'all', allOn = vis.every(tOn); vis.forEach(i => allOn ? (all ? tDrop(i) : S.sel.delete(i)) : (tOn(i) || S.sel.add(i))); break; }
     case 'toreport': if (!S.rep) S.rep = snap(); S.scr = 'report'; S.rfilt = 'all'; resetScroll('.report .body'); break;
     case 'go': S.enl = null; S.scr = v; if (v === 'report') resetScroll('.report .body', true); break;
     case 'rf': S.rfilt = v; render(); jumpTo(v); return;
