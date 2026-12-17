@@ -390,7 +390,7 @@ function render() {
     const lb = ctl.querySelector('.gs .lb'); Object.assign(lb.style, { left: g.le + 'px', top: g.ly + 'px', transform: tx(open ? 0 : g.lc - g.le, 0) });
     // panel
     const a = avg(S.con);
-    sec.querySelector('.gv').textContent = f1(a);
+    sec.querySelector('.gv').textContent = left ? f1(a) : '–'; // every cell blacked out: no average (Monic 2026-12-17)
     sec.querySelector('.pr i').style.width = (a * 10) + '%';
     sec.querySelector('.ct').textContent = CN[S.con];
     sec.querySelector('.cnum').textContent = `${left} of ${tot} cells` + (cv === 'p' ? ' · ' + S.size.toUpperCase() : '');
@@ -479,7 +479,7 @@ function toast(msg) { all('.share .toast').forEach(t => { t.textContent = msg; t
 
 // ---------- events ----------
 // Report Back returns to the detection result; the report keeps its snapshot until a new photo is taken
-const BACK = { detect: 'landing', treat: 'detect', report: 'detect', share: 'detect' }; // Get Report Back -> camera result (Detection), Monic 2026-12-17
+const BACK = { detect: 'take', treat: 'detect', report: 'detect', share: 'detect' }; // Get Report Back -> camera result (Detection), Monic 2026-12-17
 document.addEventListener('click', ev => {
   const poly = ev.target.closest('.detect .ph polygon');
   if (poly) { if (!gridOn() || S.rep || poly.ownerSVGElement.dataset.z !== S.size || poly.classList.contains('na')) return; toggleCell(S.size, +poly.dataset.i); S.dd = false; S.gsOpen = false; render(); return; }
@@ -494,7 +494,8 @@ document.addEventListener('click', ev => {
     case 'mchk': S.mchk = !S.mchk; break;
     case 'agree': S.consent = false; render(); startTake(); return;
     case 'tback': stopTake(); S.scr = 'landing'; break;
-    case 'back': S.enl = null; if ((S.scr === 'report' || S.scr === 'share') && S.rep) { S.size = S.rep.size; S.gsOpen = false; } S.scr = BACK[S.scr] || 'landing';
+    case 'back': if (S.scr === 'detect') { startTake(); return; } // Detection Back = back to the camera, like the main PRD and V2 (2026-12-17)
+      S.enl = null; if ((S.scr === 'report' || S.scr === 'share') && S.rep) { S.size = S.rep.size; S.gsOpen = false; } S.scr = BACK[S.scr] || 'landing';
       // coming back to Detection always starts on Overview with the concern column at the top (Monic 2026-12-17)
       if (S.scr === 'detect') { S.con = 'overall'; all('.detect .ccl').forEach(el => { el.scrollTop = 0; }); }
       break;
