@@ -369,6 +369,9 @@ function render() {
     sec.querySelector('.dd').classList.toggle('on', S.dd);
     sec.querySelectorAll('.dd .it').forEach(it => it.classList.toggle('sel', it.dataset.v === S.mode));
     const ctl = sec.querySelector('.ctl'); ctl.classList.toggle('dis', !gridOn());
+    // once a report exists Grid Size can't change, so it is hidden and Coordinates drops into its spot (Monic 2026-12-17)
+    ctl.querySelector('.gs').style.display = S.rep ? 'none' : '';
+    { const dy = S.rep ? g.c[1] - d.cb[1] : 0; ctl.querySelector('.cbtn').style.top = (d.cb[1] + dy) + 'px'; ctl.querySelector('.lc0').style.top = (d.cl[1] + dy) + 'px'; }
     ctl.querySelector('.cbtn').classList.toggle('on', S.coord && gridOn());
     // grid size control
     const open = S.gsOpen && gridOn(), si = ['s', 'm', 'l'].indexOf(S.size), kw = g.kw;
