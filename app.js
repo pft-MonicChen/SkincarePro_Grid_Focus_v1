@@ -297,6 +297,8 @@ function avg(c) {
   cellsOf().forEach((e, i) => { const v = e[2][ci]; if (v != null && !b.has(i)) { s += v; n++; } }); // null = outside this concern's area
   return n ? s / n : 0;
 }
+// cells of concern c still visible (in its area, not blacked out); 0 = show – instead of a score (Monic 2026-12-17)
+function live(c) { const ci = CS.indexOf(c), b = B(S.size); return cellsOf().filter((e, i) => e[2][ci] != null && !b.has(i)).length; }
 const f1 = v => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
 function imgSrc() {
   const z = S.size, c = S.con;
@@ -364,7 +366,7 @@ function render() {
     setPhoto(sec, imgSrc(), sizeChanged ? () => paintCells(sec, true) : null);
     if (!sizeChanged) paintCells(sec);
     sec.querySelectorAll('.cc').forEach(c => { const on = c.dataset.v === S.con; c.querySelector('.o').style.background = on ? CC[c.dataset.v] : 'rgba(255,255,255,.15)'; });
-    sec.querySelectorAll('.cs-v').forEach(v => { v.textContent = f1(avg(v.dataset.c)); });
+    sec.querySelectorAll('.cs-v').forEach(v => { v.textContent = live(v.dataset.c) ? f1(avg(v.dataset.c)) : '–'; });
     const pill = sec.querySelector('.lg .pill'); pill.textContent = CN[S.con]; pill.style.background = CC[S.con];
     sec.querySelector('.dd').classList.toggle('on', S.dd);
     sec.querySelectorAll('.dd .it').forEach(it => it.classList.toggle('sel', it.dataset.v === S.mode));
