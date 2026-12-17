@@ -70,7 +70,7 @@ const scoreColor = v => { for (let i = 0; i < GR.length - 1; i++) { const [a, ca
 const mkBlack = () => ({ s: new Set(), m: new Set(), l: new Set() });
 const B = (z = S.size) => S.black[z];
 const toggleCell = (z, i) => { const b = S.black[z]; b.has(i) ? b.delete(i) : b.add(i); };
-const fresh = () => ({ scr: 'landing', consent: false, mchk: true, mode: 'grid', con: 'overall', size: 'm', coord: false, gsOpen: false, dd: false,
+const fresh = () => ({ scr: 'landing', consent: false, mchk: true, mode: 'gh', con: 'overall', size: 'm', coord: false, gsOpen: false, dd: false,
   black: mkBlack(), filt: 'all', sel: new Set(), rfilt: 'all', enl: null, rep: null });
 let S = fresh();
 const canv = {}; document.querySelectorAll('.canvas').forEach(c => { canv[c.dataset.cv] = c; });
@@ -478,7 +478,7 @@ function startTake() {
   later(3400 + 1950 + 1850 + 1350, () => {
     stopTake();
     // a new photo is a new session: detection settings, treatment picks and the old report all start over
-    S.scr = 'detect'; S.mode = 'grid'; S.con = 'overall'; S.coord = false; S.gsOpen = false; S.dd = false; S.size = 'm';
+    S.scr = 'detect'; S.mode = 'gh'; S.con = 'overall'; S.coord = false; S.gsOpen = false; S.dd = false; S.size = 'm'; // default view after a new photo is Grid + Heatmap (main PRD; Monic 2026-12-17)
     S.black = mkBlack(); S.sel = new Set(); S.filt = 'all'; S.rfilt = 'all'; S.enl = null; S.rep = null;
     all('.treat .list, .report .body').forEach(el => { el.scrollTop = 0; });
     render();
