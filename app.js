@@ -265,7 +265,7 @@ function share(cv) {
   const M = cv === 'm';
   const pw = { p: [600, 800], l: [690, 920], m: [210, 280] }[cv];
   return `<section class="screen share wp white" data-s="share">
-    ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv)}
+    ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv, true)}
     <div class="sh"><div class="phs">${crop(pw[0], pw[1], '', .046, .038, .852, .852, 'crop sph')}</div>
       <div class="ms">
         <div class="sc2"><div><h4>Get Skin Report via QR Code:</h4><p>Scan QR Code To Get Skin Report On Your Phone.</p></div><img class="qr" src="${A}share_qr.png" alt="QR code"></div>
