@@ -294,6 +294,8 @@ img{display:block}
 .gs:not(.open) .k{transition:transform var(--gd) var(--ez),opacity .12s linear}
 .ctl.dis .cbtn,.ctl.dis .gs .knob,.ctl.dis .gs .k.on{background:#8e8e93!important}
 .gs .k.on{background:#000}
+/* the round fill of Coordinates and the S/M/L keys is 90/99 of the button, the same as the circle inside btn_skincare_viewmodes (Monic 2026-12-17) */
+.cbtn,.gs .k{-webkit-clip-path:circle(45.4545% at 50% 50%);clip-path:circle(45.4545% at 50% 50%)}
 .gs.lk .k.on{background:#8e8e93!important}
 .gs.lk .k{cursor:default}
 .detect.locked .ph svg polygon{cursor:default}
