@@ -133,16 +133,18 @@ function landing(cv) {
 
 // camera: same photo and framing as Detection, so the face does not jump when the result appears.
 // Oval and scan positions are V1's, moved onto this photo (V1 photo registered to the engine photo).
+// 2026-12-17: oval, countdown, scan and 'detected' are centred on the screen; the photo is shifted right by dx so the face
+// stays in the oval, and slides back by dx just before Detection so the face lands where Detection has it.
 const TK = {
-  p: { b: [45, 59, 99], sw: [1296, 59, 99], ov: [678, 908, 511, 709, 6], dk: .33, cnt: [662, 945, 330],
-       r: [-217, -226, 1758], d: [-125, -103, 1573], done: [662, 1537, 192, 54], chips: [[164, 49, 352, 118], [545, 50, 350, 116], [925, 50, 350, 116]], rad: 10, pw: [566, 1855, 308, 42] },
-  l: { b: [49, 49, 72], sw: [1799, 49, 72], ov: [894, 751, 391, 485, 5], dk: .29, cnt: [892, 763, 286],
-       r: [144, -235, 1496], d: [222, -130, 1339], done: [892, 1098, 166, 46], chips: [[329, 49, 401, 118], [760, 50, 400, 116], [1190, 50, 400, 116]], rad: 10, pw: [806, 1378, 308, 42] },
-  m: { b: [8, 63, 38], sw: [368, 63, 38], ov: [205, 448, 171, 234, 3], dk: .44, cnt: [206, 452, 126],
-       r: [-56, 102, 524], d: [-29, 139, 469], done: [206, 731, 74, 20], chips: [[52, 60, 100, 46], [160, 62, 95, 42], [265, 62, 95, 42]], rad: 5, pw: [138, 855, 139, 19] }
+  p: { dx: 42, b: [45, 59, 99], sw: [1296, 59, 99], ov: [720, 908, 511, 709, 6], dk: .33, cnt: [720, 945, 330],
+       r: [-159, -226, 1758], d: [-67, -103, 1573], done: [720, 1537, 192, 54], chips: [[164, 49, 352, 118], [545, 50, 350, 116], [925, 50, 350, 116]], rad: 10, pw: [566, 1855, 308, 42] },
+  l: { dx: 66, b: [49, 49, 72], sw: [1799, 49, 72], ov: [960, 751, 391, 485, 5], dk: .29, cnt: [960, 763, 286],
+       r: [212, -235, 1496], d: [290, -130, 1339], done: [960, 1098, 166, 46], chips: [[329, 49, 401, 118], [760, 50, 400, 116], [1190, 50, 400, 116]], rad: 10, pw: [806, 1378, 308, 42] },
+  m: { dx: 2, b: [8, 63, 38], sw: [368, 63, 38], ov: [207, 448, 171, 234, 3], dk: .44, cnt: [207, 452, 126],
+       r: [-55, 102, 524], d: [-27.5, 139, 469], done: [207, 731, 74, 20], chips: [[52, 60, 100, 46], [160, 62, 95, 42], [265, 62, 95, 42]], rad: 5, pw: [138, 855, 139, 19] }
 };
 function camPhoto(cv) {
-  return (cv === 'l' ? `<img class="lbg" src="${A}land_bg.jpg" alt="">` : '') + `<div class="cph"><img src="${A}orig.jpg" alt=""></div>`;
+  return (cv === 'l' ? `<img class="lbg" src="${A}land_bg.jpg" alt="">` : '') + `<div class="cph" style="--dx:${TK[cv].dx}px"><img src="${A}orig.jpg" alt=""></div>`;
 }
 function take(cv) {
   const t = TK[cv], o = t.ov;
@@ -201,7 +203,7 @@ function detect(cv) {
     <div class="ph"><img class="i0" alt=""><img class="i1 nx" alt=""><svg viewBox="0 0 2880 3840" preserveAspectRatio="none"></svg></div>
     ${sbar(cv, cv === 'm')}${hbtns(cv)}
     ${circles}
-    <button class="vm tap" data-act="dd" ${ab(d.vm[0], d.vm[1], d.vm[2], d.vm[2])}><img src="${A}btn_skincare_viewmodes.png" alt="Display mode"></button>
+    <button class="vm tap" data-act="dd" ${ab(d.vm[0], d.vm[1], d.vm[2], d.vm[2])}><img src="${A}btn_skincare_viewmodes.png?v=2" alt="Display mode"></button>
     <div class="lg"><div class="pill"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[1]}px">10</div><div class="bar" style="left:${d.sc[2]}px;top:${d.sc[3]}px"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[4]}px">0</div></div>
     <div class="dd">${dd}</div>
     <div class="ctl">
@@ -447,7 +449,7 @@ function stopTake() {
 }
 function play(cls, file) { const v = Date.now(); all('.take .' + cls).forEach(i => { i.src = A + file + '?v=' + v; i.classList.add('on'); }); }
 function startTake() {
-  stopTake(); S.scr = 'take'; S.dd = false; S.gsOpen = false; render();
+  stopTake(); all('.take').forEach(t => t.classList.remove('back')); S.scr = 'take'; S.dd = false; S.gsOpen = false; render();
   [3, 2, 1].forEach((n, i) => later(400 + i * 1000, () => all('.take .cnt').forEach(c => { c.textContent = n; c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); })));
   later(3400, () => {
     all('.take .cnt').forEach(c => { c.textContent = ''; });
@@ -457,6 +459,7 @@ function startTake() {
   });
   later(3400 + 1950, () => { all('.take .sr').forEach(i => i.classList.remove('on')); play('sd', 'scan_dots.png'); });
   later(3400 + 1950 + 1850, () => { all('.take .sd').forEach(i => i.classList.remove('on')); play('sk', 'scan_check.png'); all('.take .sdone').forEach(d => d.classList.add('on')); });
+  later(3400 + 1950 + 1850 + 650, () => all('.take').forEach(t => t.classList.add('back'))); // photo slides back to Detection's framing
   later(3400 + 1950 + 1850 + 1350, () => {
     stopTake();
     // a new photo is a new session: detection settings, treatment picks and the old report all start over
@@ -473,7 +476,7 @@ function toast(msg) { all('.share .toast').forEach(t => { t.textContent = msg; t
 
 // ---------- events ----------
 // Report Back returns to the detection result; the report keeps its snapshot until a new photo is taken
-const BACK = { detect: 'landing', treat: 'detect', report: 'detect', share: 'report' };
+const BACK = { detect: 'landing', treat: 'detect', report: 'detect', share: 'detect' }; // Get Report Back -> camera result (Detection), Monic 2026-12-17
 document.addEventListener('click', ev => {
   const poly = ev.target.closest('.detect .ph polygon');
   if (poly) { if (!gridOn() || S.rep || poly.ownerSVGElement.dataset.z !== S.size || poly.classList.contains('na')) return; toggleCell(S.size, +poly.dataset.i); S.dd = false; S.gsOpen = false; render(); return; }
@@ -488,7 +491,7 @@ document.addEventListener('click', ev => {
     case 'mchk': S.mchk = !S.mchk; break;
     case 'agree': S.consent = false; render(); startTake(); return;
     case 'tback': stopTake(); S.scr = 'landing'; break;
-    case 'back': S.enl = null; if (S.scr === 'report' && S.rep) { S.size = S.rep.size; S.gsOpen = false; } S.scr = BACK[S.scr] || 'landing'; break;
+    case 'back': S.enl = null; if ((S.scr === 'report' || S.scr === 'share') && S.rep) { S.size = S.rep.size; S.gsOpen = false; } S.scr = BACK[S.scr] || 'landing'; break;
     case 'home': stopTake(); S = fresh(); break;
     case 'con': S.con = v; break;
     case 'dd': S.dd = !S.dd; break;
