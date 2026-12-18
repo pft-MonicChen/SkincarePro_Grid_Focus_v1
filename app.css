@@ -238,13 +238,14 @@ img{display:block}
 .cv-p .ccl{left:20px;top:183px;width:180px;height:1423px}  /* Figma circles mask 18223:20261 */.cv-p .cc{height:183px}
 .cv-l .ccl{left:20px;top:161px;width:180px;height:1279px}  /* Figma circles mask 18331:39844 */.cv-l .cc{height:187px}
 .cv-m .ccl{left:8px;top:124px;width:80px;height:566px}.cv-m .cc{height:87px}
-.cc .o{margin:0 auto;border-radius:50%;border-style:solid;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25);text-shadow:0 1px 4px rgba(0,0,0,.4);transition:background .2s}
+/* ring and fill drawn in one circle (inset shadow, no border): iPad Safari painted the translucent fill as a notched square under border + border-radius (Monic 2026-12-18) */
+.cc .o{margin:0 auto;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:inset 0 0 0 var(--bw) var(--cc),0 2px 10px rgba(0,0,0,.25);text-shadow:0 1px 4px rgba(0,0,0,.4);transition:background .2s}
 .cc .n{font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.4);white-space:nowrap}
 .cv-p .cc,.cv-l .cc{width:180px}
-.cv-p .cc .o,.cv-l .cc .o{width:110px;height:110px;border-width:8px;font-size:44px;margin-top:7px}
+.cv-p .cc .o,.cv-l .cc .o{width:110px;height:110px;--bw:8px;font-size:44px;margin-top:7px}
 .cv-p .cc .n,.cv-l .cc .n{font-size:28px;line-height:33px;margin-top:10px}
 .cv-m .cc{width:80px}
-.cv-m .cc .o{width:52px;height:52px;border-width:3px;font-size:22px}
+.cv-m .cc .o{width:52px;height:52px;--bw:3px;font-size:22px}
 .cv-m .cc .n{font-size:13px;line-height:14px;margin-top:6px}
 /* right column */
 .vm{position:absolute;z-index:6;cursor:pointer}

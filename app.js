@@ -189,7 +189,7 @@ DL.m.cb = [358, 605, 36]; DL.m.cl = [148, 615, 200, 'right'];
 DL.m.gs = { kw: 36, cw: 36, k: [286, 322, 358], ky: 656, bg: [284, 654, 112, 40], c: [358, 656], lc: 148, le: 74, ly: 666, lw: 200, al: 'right' };
 function detect(cv) {
   const d = DL[cv], g = d.gs;
-  const circles = '<div class="ccl">' + CS.map((c, i) => `<button class="cc tap" data-act="con" data-v="${c}"><div class="o" style="border-color:${CC[c]}"><span class="cs-v" data-c="${c}">0</span></div><div class="n">${CN[c]}</div></button>`).join('') + '</div>';
+  const circles = '<div class="ccl">' + CS.map((c, i) => `<button class="cc tap" data-act="con" data-v="${c}"><div class="o" style="--cc:${CC[c]}"><span class="cs-v" data-c="${c}">0</span></div><div class="n">${CN[c]}</div></button>`).join('') + '</div>';
   const dd = MODES.map(([k, n]) => `<div class="it tap" data-act="mode" data-v="${k}"><i></i>${n}</div>`).join('');
   const keys = ['s', 'm', 'l'].map((k, i) => `<button class="k tap" data-act="size" data-v="${k}" data-i="${i}">${k === 'm' ? 'M' : k.toUpperCase()}</button>`).join('');
   const card = cv === 'l'
