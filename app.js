@@ -4,8 +4,8 @@ const A = 'assets/';
 const DIM = { p: [1440, 1920], l: [1920, 1440], m: [414, 899] };
 // order follows Figma Detection A (18223:20067); the 7 new concerns use mock scores read off Monic's heatmaps (engine not ready)
 const CS = ['overall', 'pore', 'spot', 'wrinkle', 'eyebag', 'moisture', 'oiliness', 'darkcircle', 'redness', 'acne', 'texture'];
-const CN = { overall: 'Overview', pore: 'Pore', spot: 'Spot', wrinkle: 'Wrinkle', eyebag: 'Eyebag', moisture: 'Moisture', oiliness: 'Oiliness', darkcircle: 'Dark Circle', redness: 'Redness', acne: 'Acne', texture: 'Texture' };
-const CC = { overall: '#f03b7a', pore: '#5dcfa6', spot: '#01c0fe', wrinkle: '#6add54', eyebag: '#cd5675', moisture: '#23d9e3', oiliness: '#ff8b0c', darkcircle: '#777b8b', redness: '#ff2e00', acne: '#43a5dc', texture: '#cd86f2' };
+const CN = { overall: 'Overview', pore: 'Pore', spot: 'Spot', wrinkle: 'Wrinkle', eyebag: 'Eye Bag', moisture: 'Moisture', oiliness: 'Oiliness', darkcircle: 'Dark Circles', redness: 'Redness', acne: 'Acne', texture: 'Texture' };
+const CC = { overall: '#028cf0', pore: '#5dcfa6', spot: '#01c0fe', wrinkle: '#6add54', eyebag: '#cd5675', moisture: '#23d9e3', oiliness: '#ff8b0c', darkcircle: '#777b8b', redness: '#ff2e00', acne: '#43a5dc', texture: '#cd86f2' };
 const DESC = {
   overall: 'Your skin is in balanced condition overall, with some areas that could benefit from consistent care. Focus on gentle hydration and daily sun care.',
   pore: 'Pores are moderately visible, with some room for improvement. Consistent skincare can help maintain a smoother-looking complexion.',
@@ -30,36 +30,32 @@ const TR = {
   FB: ['Forehead Botulinum Treatment', 'Relaxes forehead lines for a smoother brow area.', 'tr_s2'],
   SB: ['Skin Booster Injection', 'Micro-injections that hydrate and firm from within.', 'tr_s3']
 };
-// Recommended Treatments: every card belongs to one concern, so All = Pore + Spot + Wrinkle
-const LIST = [['GM', 'pore', 'Matched: Pore'], ['UE', 'wrinkle', 'Matched: Wrinkle · Under-eye'], ['ERF', 'wrinkle', 'Matched: Wrinkle · Eye area'],
-  ['FB', 'wrinkle', 'Matched: Wrinkle · Forehead'], ['SB', 'pore', 'Matched: Pore'],
-  ['GM', 'spot', 'Matched: Spot', 'Recommended for Spot score 3–6'],
+// Recommended Treatments: one entry per treatment x matched concern = [treatment, concern, rule line shown in Report].
+// The Matched line on a card is built from the concern name only, no body area (Monic 2026-12-18).
+const LIST = [['GM', 'pore', 'Recommended for Pore score 0–4'], ['UE', 'wrinkle', 'Recommended for Wrinkle score 0–4'], ['ERF', 'wrinkle', 'Recommended for Wrinkle score 0–4'],
+  ['FB', 'wrinkle', 'Recommended for Wrinkle score 3–6'], ['SB', 'pore', 'Recommended for Pore score 0–4'],
+  ['GM', 'spot', 'Recommended for Spot score 3–6'],
   // the 7 new concerns (demo, Monic 2026-12-16): the 3 spare Figma cards, plus existing cards reused so every concern has one
-  ['ERF', 'eyebag', 'Matched: Eyebag · Under-eye', 'Recommended for Eyebag score 0–5'],
-  ['HC', 'moisture', 'Matched: Moisture', 'Recommended for Moisture score 4–7'],
-  ['GM', 'oiliness', 'Matched: Oiliness · T-zone', 'Recommended for Oiliness score 3–6'],
-  ['UE', 'darkcircle', 'Matched: Dark Circle · Under-eye', 'Recommended for Dark Circle score 0–4'],
-  ['BS', 'redness', 'Matched: Redness · Cheeks', 'Recommended for Redness score 4–7'],
-  ['LED', 'redness', 'Matched: Redness', 'Recommended for Redness score 0–5'],
-  ['LED', 'acne', 'Matched: Acne', 'Recommended for Acne score 2–6'],
-  ['GM', 'texture', 'Matched: Texture', 'Recommended for Texture score 3–6']];
-// rule line shown in Report for a selected treatment
-const RULE = { UE: 'Recommended for Wrinkle score 0–4', FB: 'Recommended for Wrinkle score 3–6', ERF: 'Recommended for Wrinkle score 0–4', GM: 'Recommended for Pore score 0–4', SB: 'Recommended for Pore score 0–4' };
+  ['ERF', 'eyebag', 'Recommended for Eye Bag score 0–5'],
+  ['HC', 'moisture', 'Recommended for Moisture score 4–7'],
+  ['GM', 'oiliness', 'Recommended for Oiliness score 3–6'],
+  ['UE', 'darkcircle', 'Recommended for Dark Circles score 0–4'],
+  ['BS', 'redness', 'Recommended for Redness score 4–7'],
+  ['LED', 'redness', 'Recommended for Redness score 0–5'],
+  ['LED', 'acne', 'Recommended for Acne score 2–6'],
+  ['GM', 'texture', 'Recommended for Texture score 3–6']];
 const REP = {
-  overall: ['Skin Overview', 'Your skin shows a balanced overall condition, with some areas that could benefit from consistent care to maintain a healthy-looking complexion.',
-    [['UE', 'Recommended for Wrinkle score 0–4'], ['FB', 'Recommended for Wrinkle score 3–6'], ['ERF', 'Recommended for Wrinkle score 0–4'], ['GM', 'Recommended for Pore score 0–4'], ['SB', 'Recommended for Spot score 0–4']]],
-  pore: ['Pore', 'Pores are moderately visible, with some room for improvement. Consistent skincare can help maintain a smoother-looking complexion.',
-    [['GM', 'Recommended for Pore score 0–4'], ['SB', 'Recommended for Spot score 0–4']]],
-  spot: ['Spot', 'Some visible spots and uneven pigmentation are present. Your skin may benefit from consistent care to help maintain a clearer and more even-looking complexion.',
-    [['SB', 'Recommended for Spot score 0–4']]],
-  wrinkle: ['Wrinkle', 'Very few visible wrinkles are detected, indicating a smooth and youthful-looking appearance with minimal signs of fine lines.', []],
-  eyebag: ['Eyebag', 'Mild puffiness is visible under the eyes. Good rest and gentle eye care can help the under-eye area look smoother and more refreshed.', []],
-  moisture: ['Moisture', 'Hydration varies across the face, with drier areas on the forehead. Regular moisturizing can help keep skin supple and comfortable.', []],
-  oiliness: ['Oiliness', 'Oil is concentrated in the T-zone, while other areas stay balanced. Gentle cleansing can help keep shine under control.', []],
-  darkcircle: ['Dark Circle', 'Some darkness is visible around the eyes. Consistent rest, hydration and eye care can help brighten the under-eye area.', []],
-  redness: ['Redness', 'Redness appears mainly on the cheeks. Soothing, gentle skincare and daily sun protection can help calm the skin.', []],
-  acne: ['Acne', 'Blemishes and congestion are visible, mostly on the cheeks and chin. Gentle cleansing and avoiding picking can help keep skin clear.', []],
-  texture: ['Texture', 'Uneven texture is visible on the forehead and cheeks. Gentle exfoliation and hydration can help the skin look smoother.', []]
+  overall: ['Skin Overview', 'Your skin shows a balanced overall condition, with some areas that could benefit from consistent care to maintain a healthy-looking complexion.'],
+  pore: ['Pore', 'Pores are moderately visible, with some room for improvement. Consistent skincare can help maintain a smoother-looking complexion.'],
+  spot: ['Spot', 'Some visible spots and uneven pigmentation are present. Your skin may benefit from consistent care to help maintain a clearer and more even-looking complexion.'],
+  wrinkle: ['Wrinkle', 'Very few visible wrinkles are detected, indicating a smooth and youthful-looking appearance with minimal signs of fine lines.'],
+  eyebag: ['Eye Bag', 'Mild puffiness is visible under the eyes. Good rest and gentle eye care can help the under-eye area look smoother and more refreshed.'],
+  moisture: ['Moisture', 'Hydration varies across the face, with drier areas on the forehead. Regular moisturizing can help keep skin supple and comfortable.'],
+  oiliness: ['Oiliness', 'Oil is concentrated in the T-zone, while other areas stay balanced. Gentle cleansing can help keep shine under control.'],
+  darkcircle: ['Dark Circles', 'Some darkness is visible around the eyes. Consistent rest, hydration and eye care can help brighten the under-eye area.'],
+  redness: ['Redness', 'Redness appears mainly on the cheeks. Soothing, gentle skincare and daily sun protection can help calm the skin.'],
+  acne: ['Acne', 'Blemishes and congestion are visible, mostly on the cheeks and chin. Gentle cleansing and avoiding picking can help keep skin clear.'],
+  texture: ['Texture', 'Uneven texture is visible on the forehead and cheeks. Gentle exfoliation and hydration can help the skin look smoother.']
 };
 const GR = [[10, [0x54, 0x9b, 0xf0]], [7, [0x7d, 0xe2, 0x88]], [5, [0xfe, 0xfe, 0x54]], [3, [0xef, 0x86, 0x47]], [0, [0xeb, 0x4b, 0x3f]]];
 const scoreColor = v => { for (let i = 0; i < GR.length - 1; i++) { const [a, ca] = GR[i], [b, cb] = GR[i + 1]; if (v <= a && v >= b) { const t = (a - v) / (a - b); return 'rgb(' + ca.map((c, k) => Math.round(c * (1 - t) + cb[k] * t)).join(',') + ')'; } } return 'rgb(84,155,240)'; };
@@ -167,26 +163,24 @@ function take(cv) {
   </section>`;
 }
 
+// Detection controls, re-read from Figma 2026-12-23 (12 frames; iPad 18223:20067 / 18273:13954 / 18272:21389 / 18278:21608, mobile 18272:21775 / 18279:21684).
+// Display mode lives in the header now (dropdown_header_viewmode): vm = trigger [x, y, w, h], dd = menu [x, y, w].
+// Coordinates on top, Grid Size under it; mobile has no Coordinates (Alice 2026-12-23).
+// portrait / mobile: right edge, labels left of the buttons, Grid Size opens leftward; landscape: next to the concern column, labels right, opens rightward.
+// Buttons are drawn as a box 1.1x the visible circle (the circle is clipped at 45.45%), so box = circle - 5% on each side.
+// Grid Size: collapsed = icon button (btn_skincare_gridview) at gi; expanded keys S/M/L are shifted so the key next to the icon lands exactly on it.
+// labels: [left, top, width, align]; Grid Size label has a collapsed left (lc) and an expanded left (le).
+const bx = (x, y, v) => [x - v * .05, y - v * .05, v * 1.1];
 const DL = {
-  p: { cc: [183, 366, 549, 732], vm: [1296, 173, 99], sc: [1314, 414, 1331, 458, 772], cb: [73, 1441, 99], cl: [48, 1555, 148],
-    gs: { c: [262, 1437], bg: [256, 1437, 305, 107], k: [260, 359, 458], ky: 1441, lc: 256, le: 260, ly: 1555, kw: 99 }, pw: null },
-  l: { cc: [196, 383, 570, 757], vm: [1795, 156, 79], sc: [1794, 367, 1812, 417, 737], cb: [73, 1256, 99], cl: [48, 1370, 148],
-    gs: { c: [281, 1252], bg: [256, 1252, 305, 107], k: [260, 359, 458], ky: 1256, lc: 276, le: 260, ly: 1370, kw: 99 }, pw: [818, 1381, 285, 39] },
-  m: { cc: [124, 211, 298, 385], vm: [366, 124, 36], sc: [352, 245, 363, 270, 462], cb: [38, 635, 36], cl: [16, 680, 80],
-    gs: { c: [128, 635], bg: [116, 635, 112, 40], k: [118, 154, 190], ky: 637, lc: 116, le: 116, ly: 680, kw: 36 }, pw: [155, 869, 103, 14] }
+  p: { vm: [920, 52, 340, 90], dd: [920, 162, 340], sc: [1314, 279, 1331.5, 323, 637], cb: bx(1302, 1349, 90), cl: [1087, 1379, 200, 'right'],
+    gs: { gi: [1302, 1479, 90], kw: 99, cw: 99, k: [1122, 1212, 1302].map(x => x - 4.5), ky: 1474.5, bg: [1118, 1475, 278, 98], c: [1297.5, 1474.5], lc: 1087, le: 903, ly: 1509, lw: 200, al: 'right' }, pw: null },
+  l: { vm: [1312, 41, 340, 90], dd: [1312, 151, 340], sc: [1794, 267, 1811.5, 317, 637], cb: bx(234, 1180, 90), cl: [339, 1210, 200, 'left'],
+    gs: { gi: [234, 1310, 90], kw: 99, cw: 99, k: [234, 324, 414].map(x => x - 4.5), ky: 1305.5, bg: [230, 1306, 278, 98], c: [229.5, 1305.5], lc: 339, le: 523, ly: 1340, lw: 200, al: 'left' }, pw: [818, 1381, 285, 39] },
+  m: { vm: [166, 64, 180, 40], dd: [166, 114, 180], sc: [350, 184, 360.5, 209, 401], cb: null, cl: null,
+    gs: { gi: [358, 656, 36], kw: 39.6, cw: 39.6, k: [286, 322, 358].map(x => x - 1.8), ky: 654.2, bg: [284, 654, 112, 40], c: [356.2, 654.2], lc: 148, le: 74, ly: 666, lw: 200, al: 'right' }, pw: [155, 869, 103, 14] }
 };
-// controls follow Figma Detection A (2026-12-16 redesign): Coordinates on top, Grid Size under it.
-// portrait 18223:20067 / 18273:13954 and mobile 18272:21775 / 18279:21684: right edge, labels left of the buttons, Grid Size opens leftward (S M L);
-// landscape 18272:21389 / 18278:21608: next to the concern column, labels right of the buttons, Grid Size opens rightward.
-// the collapsed button sits on the key it folds into (portrait/mobile L, landscape S) so S/M/L all fold back onto one spot;
-// portrait/mobile: L is lined up with the Coordinates button, so the pill ends 4px (mobile 2px) right of Figma's.
-// labels: lb = [left, top, width, align]; Grid Size label has a collapsed left (lc) and an expanded left (le).
-DL.p.cb = [1293, 1339, 99]; DL.p.cl = [1078, 1374, 200, 'right'];
-DL.p.gs = { kw: 99, cw: 99, k: [1095, 1194, 1293], ky: 1478, bg: [1091, 1474, 305, 107], c: [1293, 1478], lc: 1078, le: 876, ly: 1513, lw: 200, al: 'right' };
-DL.l.cb = [244, 1200, 80]; DL.l.cl = [339, 1225, 200, 'left'];
-DL.l.gs = { kw: 74, cw: 80, k: [247, 321, 395], ky: 1323, bg: [244, 1320, 228, 80], c: [244, 1320], lc: 339, le: 487, ly: 1345, lw: 200, al: 'left' };
-DL.m.cb = [358, 605, 36]; DL.m.cl = [148, 615, 200, 'right'];
-DL.m.gs = { kw: 36, cw: 36, k: [286, 322, 358], ky: 656, bg: [284, 654, 112, 40], c: [358, 656], lc: 148, le: 74, ly: 666, lw: 200, al: 'right' };
+// chevron exported from Figma (btn_skincarepro_arrow_bold inside dropdown_header_viewmode); one path, no ids, so it is safe to repeat
+const CHEV = '<svg class="chv" viewBox="0 0 34 20"><path d="M1.43 3.56a1.52 1.52 0 0 1 0-2.12 1.44 1.44 0 0 1 2.06 0l13.58 13.94L30.5 1.59a1.44 1.44 0 0 1 2.07 0c.57.59.57 1.54 0 2.12L18.1 18.56a1.44 1.44 0 0 1-2.07 0l-.07-.08-.08-.07L1.43 3.56z" fill="#000"/></svg>';
 function detect(cv) {
   const d = DL[cv], g = d.gs;
   const circles = '<div class="ccl">' + CS.map((c, i) => `<button class="cc tap" data-act="con" data-v="${c}"><div class="o" style="--cc:${CC[c]}"><span class="cs-v" data-c="${c}">0</span></div><div class="n">${CN[c]}</div></button>`).join('') + '</div>';
@@ -204,13 +198,13 @@ function detect(cv) {
     <div class="ph"><img class="i0" alt=""><img class="i1 nx" alt=""><svg viewBox="0 0 2880 3840" preserveAspectRatio="none"></svg></div>
     ${sbar(cv, cv === 'm')}${hbtns(cv)}
     ${circles}
-    <button class="vm tap" data-act="dd" ${ab(d.vm[0], d.vm[1], d.vm[2], d.vm[2])}><img src="${A}btn_skincare_viewmodes.png?v=2" alt="Display mode"></button>
+    <button class="vmb tap" data-act="dd" aria-label="Display mode" ${ab(...d.vm)}><span class="vl"></span>${CHEV}</button>
     <div class="lg"><div class="pill"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[1]}px">10</div><div class="bar" style="left:${d.sc[2]}px;top:${d.sc[3]}px"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[4]}px">0</div></div>
-    <div class="dd">${dd}</div>
+    <div class="dd" style="left:${d.dd[0]}px;top:${d.dd[1]}px;width:${d.dd[2]}px">${dd}</div>
     <div class="ctl">
-      <button class="cbtn tap" data-act="coord" ${ab(d.cb[0], d.cb[1], d.cb[2], d.cb[2])}><img src="${A}btn_skincare_coordinates.png" alt=""></button>
-      <div class="lb lc0" style="left:${d.cl[0]}px;top:${d.cl[1]}px;width:${d.cl[2]}px;text-align:${d.cl[3]}">Coordinates</div>
-      <div class="gs"><div class="bg"></div><div class="knob"></div>${keys}<div class="lb lg0" style="width:${g.lw}px;text-align:${g.al}">Grid Size</div></div>
+      ${d.cb ? `<button class="cbtn tap" data-act="coord" ${ab(d.cb[0], d.cb[1], d.cb[2], d.cb[2])}><img src="${A}btn_skincare_coordinates.png" alt=""></button>
+      <div class="lb lc0" style="left:${d.cl[0]}px;top:${d.cl[1]}px;width:${d.cl[2]}px;text-align:${d.cl[3]}">Coordinates</div>` : ''}
+      <div class="gs"><div class="bg"></div><div class="knob"></div>${keys}<button class="gi tap" data-act="size" aria-label="Grid Size" ${ab(g.gi[0], g.gi[1], g.gi[2], g.gi[2])}><img src="${A}btn_skincare_gridview.svg" alt=""></button><div class="lb lg0" style="width:${g.lw}px;text-align:${g.al}">Grid Size</div></div>
     </div>
     <div class="pnl">${card}</div>
     ${d.pw ? `<img class="pwd" src="${A}img_powered_by_en_wht.png" ${ab(...d.pw)} alt="">` : ''}
@@ -219,7 +213,7 @@ function detect(cv) {
 
 function treat(cv) {
   const chips = `<div class="chips"><button class="chip tap" data-act="filt" data-v="all">All</button><span class="dvd"></span>${CS.slice(1).map(c => `<button class="chip tap" data-act="filt" data-v="${c}"><i style="background:${CC[c]}"></i><span class="cl" data-c="${c}"></span></button>`).join('')}</div>`;
-  const cards = LIST.map(([k, c, m], i) => { const t = TR[k]; return `<div class="tc tap" data-act="tsel" data-v="${i}" data-c="${c || ''}" data-k="${k}"><div class="im"><img src="${A}${t[2]}.jpg" alt=""></div><div class="if"><div class="nm">${t[0]}</div><div class="dsc">${t[1]}</div>${m ? `<div class="mt">${m}</div>` : ''}</div><span class="ck">${checkSvg}</span></div>`; }).join('');
+  const cards = LIST.map(([k, c], i) => { const m = 'Matched: ' + CN[c]; const t = TR[k]; return `<div class="tc tap" data-act="tsel" data-v="${i}" data-c="${c || ''}" data-k="${k}"><div class="im"><img src="${A}${t[2]}.jpg" alt=""></div><div class="if"><div class="nm">${t[0]}</div><div class="dsc">${t[1]}</div>${m ? `<div class="mt">${m}</div>` : ''}</div><span class="ck">${checkSvg}</span></div>`; }).join('');
   return `<section class="screen treat wp white" data-s="treat">
     ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv, true)}
     <div class="ttl"><b>Recommended Treatments</b><span>Suggested for this patient</span></div>
@@ -242,7 +236,7 @@ function report(cv) {
       <div class="bd"><div class="lc"><div class="ph2" data-act="enl" data-v="${c}">${crop(phW, phH, '', .15, .1, .7, .7, 'crop rphoto" data-c="' + c)}<button class="enl tap" data-act="enl" data-v="${c}"><img src="${A}btn_skincarepro_history_enlarge.png" alt="Enlarge"></button></div><div class="tag">Grid (<span class="szl">M</span>) + Heatmap</div></div>
       <div class="dc"><div class="de">${r[1]}</div><div class="tl">RECOMMENDED TREATMENTS</div><div class="rows" style="display:flex;flex-direction:column;gap:inherit"></div></div></div></div>`;
   }).join('');
-  const chips = `<div class="chips"><button class="chip tap" data-act="rf" data-v="all">All</button><span class="dvd"></span>${CS.slice(1).map(c => `<button class="chip tap" data-act="rf" data-v="${c}"><i style="background:${CC[c]}"></i>${CN[c]}</button>`).join('')}</div>`;
+  const chips = `<div class="chips"><button class="chip tap" data-act="rf" data-v="all">Overview</button><span class="dvd"></span>${CS.slice(1).map(c => `<button class="chip tap" data-act="rf" data-v="${c}"><i style="background:${CC[c]}"></i>${CN[c]}</button>`).join('')}</div>`;
   const ew = { p: [1077, 1436], l: [900, 1200], m: [374, 499] }[cv];
   return `<section class="screen report wp white" data-s="report">
     <div class="body">
@@ -266,15 +260,16 @@ function share(cv) {
   const pw = { p: [600, 800], l: [690, 920], m: [210, 280] }[cv];
   return `<section class="screen share wp white" data-s="share">
     ${sbar(cv, cv === 'm' ? false : 'w')}${header(cv)}${hbtns(cv, true)}
-    <div class="sh"><div class="phs">${crop(pw[0], pw[1], '', .046, .038, .852, .852, 'crop sph')}</div>
+    <div class="sh"><div class="phs">${crop(pw[0], pw[1], '', .046, .038, .852, .852, 'crop sph')}<div class="gav">Grid Average: <span class="gavv"></span></div></div>
       <div class="ms">
         <div class="sc2"><div><h4>Get Skin Report via QR Code:</h4><p>Scan QR Code To Get Skin Report On Your Phone.</p></div><img class="qr" src="${A}share_qr.png" alt="QR code"></div>
         <div class="hr"></div>
-        <div><h4>Get Skin Report via E-mail:</h4><div class="em"><label class="inp"><input type="email" value="emmahausenbergerdorff@gmail.com" aria-label="Email"></label><button class="btn send tap" data-act="send">Send</button></div><p class="note">If you agree to receive via email, please enter your email address here.</p></div>
+        <div><h4>Get Skin Report via E-mail:</h4><div class="em"><label class="inp"><input type="email" value="emmahausenbergerdorff@gmail.com" aria-label="Email"></label><button class="btn send tap" data-act="send">Send</button></div><p class="err">E-mail address is invalid.</p><p class="note">If you agree to receive via email, please enter your email address here.</p></div>
         <div class="hr"></div>
         <div><h4>Print Report:</h4><button class="btn prt tap" data-act="print" style="width:100%">Print Report</button></div>
       </div></div>
     <div class="toast"></div>
+    <div class="sent"><i>${checkSvg}</i><span>Sent</span></div>
     ${nav('share')}
   </section>`;
 }
@@ -300,12 +295,13 @@ function avg(c) {
 // cells of concern c still visible (in its area, not blacked out); 0 = show – instead of a score (Monic 2026-12-17)
 function live(c) { const ci = CS.indexOf(c), b = B(S.size); return cellsOf().filter((e, i) => e[2][ci] != null && !b.has(i)).length; }
 const f1 = v => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
-function imgSrc() {
-  const z = S.size, c = S.con;
+const coordOn = cv => S.coord && cv !== 'm'; // mobile has no Coordinates: cells always show scores (Alice 2026-12-23)
+function imgSrc(cv) {
+  const z = S.size, c = S.con, co = coordOn(cv);
   if (S.mode === 'orig') return A + 'orig.jpg';
   if (S.mode === 'heat') return A + 'h_' + c + '.jpg';
-  if (S.mode === 'gh') return A + (S.coord ? 'ghc_' : 'gh_') + z + '_' + c + '.jpg';
-  return A + (S.coord ? 'gc_' : 'g_') + z + '_' + c + '.jpg';
+  if (S.mode === 'gh') return A + (co ? 'ghc_' : 'gh_') + z + '_' + c + '.jpg';
+  return A + (co ? 'gc_' : 'g_') + z + '_' + c + '.jpg';
 }
 const gridOn = () => S.mode === 'grid' || S.mode === 'gh';
 
@@ -313,7 +309,7 @@ let photoHold = 0;
 // Coordinates / Grid Size labels: shown for 3s each time the detection screen is entered (both),
 // and both again for 3s whenever either button (Coordinates, or any Grid Size key) is pressed; Monic 2026-12-16
 const LB = { c: false, g: false }, lbT = {}; let lastScr = null;
-function applyLbl() { all('.detect .ctl').forEach(c => { c.querySelector('.lc0').classList.toggle('on', LB.c); c.querySelector('.lg0').classList.toggle('on', LB.g); }); }
+function applyLbl() { all('.detect .ctl').forEach(c => { const l0 = c.querySelector('.lc0'); if (l0) l0.classList.toggle('on', LB.c); c.querySelector('.lg0').classList.toggle('on', LB.g); }); }
 function flashLbl(...ks) { ks.forEach(k => { LB[k] = true; clearTimeout(lbT[k]); lbT[k] = setTimeout(() => { LB[k] = false; applyLbl(); }, 3000); }); applyLbl(); }
 // photo: cross-fade between two layers
 function setPhoto(sec, src, after) {
@@ -363,18 +359,19 @@ function render() {
     const cv = sec.closest('.canvas').dataset.cv, d = DL[cv], g = d.gs;
     sec.classList.toggle('nogrid', !gridOn());
     const sizeChanged = sec.querySelector('.ph svg').dataset.z !== S.size;
-    setPhoto(sec, imgSrc(), sizeChanged ? () => paintCells(sec, true) : null);
+    setPhoto(sec, imgSrc(cv), sizeChanged ? () => paintCells(sec, true) : null);
     if (!sizeChanged) paintCells(sec);
     sec.querySelectorAll('.cc').forEach(c => { const on = c.dataset.v === S.con; c.querySelector('.o').style.background = on ? CC[c.dataset.v] : 'rgba(255,255,255,.15)'; });
     sec.querySelectorAll('.cs-v').forEach(v => { v.textContent = live(v.dataset.c) ? f1(avg(v.dataset.c)) : '–'; });
     const pill = sec.querySelector('.lg .pill'); pill.textContent = CN[S.con]; pill.style.background = CC[S.con];
     sec.querySelector('.dd').classList.toggle('on', S.dd);
+    const vmb = sec.querySelector('.vmb'); vmb.classList.toggle('open', S.dd); vmb.querySelector('.vl').textContent = MODES.find(m => m[0] === S.mode)[1];
     sec.querySelectorAll('.dd .it').forEach(it => it.classList.toggle('sel', it.dataset.v === S.mode));
     const ctl = sec.querySelector('.ctl'); ctl.style.display = gridOn() ? '' : 'none'; // a button that can't be tapped is hidden, not greyed: Original / Heatmap hide both (Monic 2026-12-17)
     // once a report exists Grid Size can't change, so it is hidden and Coordinates drops into its spot (Monic 2026-12-17)
     ctl.querySelector('.gs').style.display = S.rep ? 'none' : '';
-    { const dy = S.rep ? g.c[1] - d.cb[1] : 0; ctl.querySelector('.cbtn').style.top = (d.cb[1] + dy) + 'px'; ctl.querySelector('.lc0').style.top = (d.cl[1] + dy) + 'px'; }
-    ctl.querySelector('.cbtn').classList.toggle('on', S.coord && gridOn());
+    if (d.cb) { const dy = S.rep ? g.c[1] - d.cb[1] : 0; ctl.querySelector('.cbtn').style.top = (d.cb[1] + dy) + 'px'; ctl.querySelector('.lc0').style.top = (d.cl[1] + dy) + 'px';
+      ctl.querySelector('.cbtn').classList.toggle('on', S.coord && gridOn()); }
     // grid size control
     const open = S.gsOpen && gridOn(), si = ['s', 'm', 'l'].indexOf(S.size), kw = g.kw;
     ctl.querySelector('.gs').classList.toggle('open', open); ctl.querySelector('.gs').classList.toggle('lk', !!S.rep); sec.classList.toggle('locked', !!S.rep);
@@ -387,8 +384,9 @@ function render() {
     const tx = (x, y) => `translate3d(${x}px,${y}px,0)`;
     Object.assign(kn.style, { left: g.k[0] + 'px', top: g.ky + 'px', transform: open ? tx(g.k[si] - g.k[0], 0) : tx(g.c[0] - g.k[0], g.c[1] - g.ky) });
     ctl.querySelectorAll('.gs .k').forEach(k => { const i = +k.dataset.i; k.classList.toggle('on', i === si);
-      Object.assign(k.style, { left: g.k[i] + 'px', top: g.ky + 'px', transform: open ? tx(0, 0) : tx(g.c[0] + cw / 2 - g.k[i] - kw / 2, g.c[1] + cw / 2 - g.ky - kw / 2) + (cw !== kw ? ` scale(${cw / kw})` : ''), opacity: open || i === si ? 1 : 0, zIndex: open || i === si ? 2 : 0 });
-      k.style.pointerEvents = (open || i === si) && gridOn() ? 'auto' : 'none'; });
+      Object.assign(k.style, { left: g.k[i] + 'px', top: g.ky + 'px', transform: open ? tx(0, 0) : tx(g.c[0] + cw / 2 - g.k[i] - kw / 2, g.c[1] + cw / 2 - g.ky - kw / 2) + (cw !== kw ? ` scale(${cw / kw})` : ''), opacity: open ? 1 : 0, zIndex: open ? 2 : 0 });
+      k.style.pointerEvents = open && gridOn() ? 'auto' : 'none'; });
+    ctl.querySelector('.gs .gi').classList.toggle('off', open); // collapsed = the icon button; it gives way to S / M / L when open
     const lb = ctl.querySelector('.gs .lb'); Object.assign(lb.style, { left: g.le + 'px', top: g.ly + 'px', transform: tx(open ? 0 : g.lc - g.le, 0) });
     // panel
     const a = avg(S.con);
@@ -397,17 +395,17 @@ function render() {
     sec.querySelector('.ct').textContent = CN[S.con];
     sec.querySelector('.cnum').textContent = `${left} of ${tot} cells` + (cv === 'p' ? ' · ' + S.size.toUpperCase() : '');
     sec.querySelector('.ds').textContent = DESC[S.con];
-    sec.querySelector('[data-act=rec]').textContent = S.rep ? 'Report' : 'Recommendation';
+    sec.querySelector('[data-act=rec]').textContent = S.rep ? 'View Report' : 'Recommendation'; // locked: console "View Report" text (PM 2026-12-22)
   });
   // treatments
   const vis = visibleIdx();
   all('.treat').forEach(sec => {
     sec.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', c.dataset.v === S.filt));
     { const row = sec.querySelector('.chips'), on = row.querySelector('.chip.sel'); if (on && row.scrollWidth > row.clientWidth && (on.offsetLeft - row.offsetLeft < row.scrollLeft || on.offsetLeft - row.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollTo({ left: Math.max(0, on.offsetLeft - row.offsetLeft - 16), behavior: 'smooth' }); }
-    sec.querySelectorAll('.cl').forEach(c => { c.textContent = CN[c.dataset.c] + ' ' + f1(avg(c.dataset.c)); });
+    sec.querySelectorAll('.cl').forEach(c => { c.textContent = CN[c.dataset.c] + ' ' + (live(c.dataset.c) ? f1(avg(c.dataset.c)) : '–'); });
     sec.querySelectorAll('.tc').forEach(t => { const i = +t.dataset.v; t.style.display = vis.includes(i) ? '' : 'none'; t.classList.toggle('on', tOn(i));
       const cs = MATCH_ALL[keyOf(i)], multi = S.filt === 'all' && cs.length > 1, mt = t.querySelector('.mt');
-      t.classList.toggle('multi', multi); if (mt) mt.textContent = multi ? 'Matched: ' + cs.map(c => CN[c]).join(', ') : LIST[i][2]; });
+      t.classList.toggle('multi', multi); if (mt) mt.textContent = 'Matched: ' + (multi ? cs.map(c => CN[c]).join(', ') : CN[LIST[i][1]]); });
     sec.classList.toggle('isempty', !vis.length); sec.querySelector('.empty .en').textContent = CN[S.filt] || '';
     const n = sec.querySelector('.rc .n'), k = selCount();
     n.textContent = k ? `${k} treatment${k > 1 ? 's' : ''} selected` : 'No treatments selected'; n.classList.toggle('has', !!k);
@@ -417,18 +415,22 @@ function render() {
   // report: everything comes from the snapshot taken at View Report, so it never changes afterwards
   const R = S.rep || snap(), z = R.size;
   all('.report').forEach(sec => {
-    sec.querySelectorAll('.ra').forEach(r => { r.textContent = f1(R.avg[r.dataset.c]); });
-    const ov = R.avg.overall;
+    sec.querySelectorAll('.ra').forEach(r => { r.textContent = fa(R.avg[r.dataset.c]); }); // no countable cells = –, 0 is a real score
+    const ovn = R.avg.overall == null, ov = ovn ? 0 : R.avg.overall;
     { const gi = sec.querySelector('.gab .tr i'); gi.style.width = (ov * 10) + '%'; gi.style.setProperty('--gw', (1000 / Math.max(ov, .1)) + '%'); }
-    const pp = sec.querySelector('.gab .pp'); pp.textContent = f1(ov); pp.style.left = (ov * 10) + '%'; pp.style.background = scoreColor(ov);
+    const pp = sec.querySelector('.gab .pp'); pp.style.display = ovn ? 'none' : ''; pp.textContent = f1(ov); pp.style.left = (ov * 10) + '%'; pp.style.background = scoreColor(ov);
     sec.querySelector('.hph img').src = A + 'gh_' + z + '_overall.jpg';
     sec.querySelector('.hph .bko').innerHTML = bkPolys(z, R.black);
     sec.querySelectorAll('.rphoto').forEach(p => { p.querySelector('.bko').innerHTML = bkPolys(z, R.black, p.dataset.c); });
     sec.querySelectorAll('.rphoto').forEach(p => { p.querySelector('img').src = A + 'gh_' + z + '_' + p.dataset.c + '.jpg'; });
     sec.querySelectorAll('.szl').forEach(s => { s.textContent = z.toUpperCase(); });
     sec.querySelectorAll('.ccard').forEach(cd => {
-      const c = cd.dataset.c, picked = LIST.map((e, i) => [e, i]).filter(([e, i]) => R.sel.includes(i) && (c === 'overall' || e[1] === c));
-      cd.querySelector('.rows').innerHTML = picked.length ? picked.map(([e]) => { const t = TR[e[0]]; return `<div class="tr2"><div class="th"><img src="${A}${t[2]}.jpg" alt=""></div><div class="ti"><div class="tn">${t[0]}</div><div class="td">${t[1]}</div>${(e[3] || RULE[e[0]]) ? `<div class="tm">${e[3] || RULE[e[0]]}</div>` : ''}</div></div>`; }).join('')
+      // a treatment is listed under every concern it matched, each with that concern's rule line (PM 2026-12-21, D-49);
+      // Skin Overview lists it once, with one rule line per matched concern (Figma 18449:7867, Monic 2026-12-23)
+      const c = cd.dataset.c, seen = new Set();
+      const picked = LIST.filter(e => R.sel.includes(e[0]) && (c === 'overall' ? !seen.has(e[0]) && seen.add(e[0]) : e[1] === c));
+      const rules = e => (c === 'overall' ? LIST.filter(x => x[0] === e[0]) : [e]).map(x => `<div class="tm">${x[2]}</div>`).join('');
+      cd.querySelector('.rows').innerHTML = picked.length ? picked.map(e => { const t = TR[e[0]]; return `<div class="tr2"><div class="th"><img src="${A}${t[2]}.jpg" alt=""></div><div class="ti"><div class="tn">${t[0]}</div><div class="td">${t[1]}</div>${rules(e)}</div></div>`; }).join('')
         : `<div class="tr2 none"><div class="ti"><div class="tn">No recommended treatments</div></div></div>`;
     });
     syncChips(sec);
@@ -437,13 +439,15 @@ function render() {
   });
   all('.share .sph img').forEach(i => { i.src = A + 'gh_' + z + '_overall.jpg'; });
   all('.share .sph .bko').forEach(v => { v.innerHTML = bkPolys(z, R.black); });
+  all('.share .gavv').forEach(v => { v.textContent = fa(R.avg.overall); });
 }
-function snap() { const a = {}; CS.forEach(c => { a[c] = avg(c); }); return { size: S.size, avg: a, black: [...B(S.size)], sel: [...S.sel].sort((x, y) => x - y) }; }
-// a treatment counts once however many concerns it matched (PM 2026-12-17)
+function snap() { const a = {}; CS.forEach(c => { a[c] = live(c) ? avg(c) : null; }); return { size: S.size, avg: a, black: [...B(S.size)], sel: [...S.sel] }; }
+const fa = v => v == null ? '–' : f1(v);
+// S.sel holds treatment keys: a treatment is one choice however many concerns it matched, and its state is the same
+// under All and under every concern tab (PM 2026-12-17; Monic 2026-12-17)
 const keyOf = i => LIST[i][0];
-const tOn = i => S.filt === 'all' ? [...S.sel].some(j => keyOf(j) === keyOf(i)) : S.sel.has(i);
-const tDrop = i => { [...S.sel].forEach(j => { if (keyOf(j) === keyOf(i)) S.sel.delete(j); }); };
-const selCount = () => new Set([...S.sel].map(keyOf)).size;
+const tOn = i => S.sel.has(keyOf(i));
+const selCount = () => S.sel.size;
 // All tab: merged Matched line lists concern names only, comma separated (Monic 2026-12-17)
 const MATCH_ALL = {};
 LIST.forEach(([k, c]) => { (MATCH_ALL[k] = MATCH_ALL[k] || []).includes(c) || MATCH_ALL[k].push(c); });
@@ -486,7 +490,7 @@ function startTake() {
 }
 
 // ---------- toast ----------
-let tt = null;
+let tt = null, sentT = null;
 function toast(msg) { all('.share .toast').forEach(t => { t.textContent = msg; t.classList.add('on'); }); clearTimeout(tt); tt = setTimeout(() => all('.share .toast').forEach(t => t.classList.remove('on')), 1800); }
 
 // ---------- events ----------
@@ -527,15 +531,19 @@ document.addEventListener('click', ev => {
     case 'rec': if (S.rep) { S.scr = 'report'; break; } S.scr = 'treat'; resetScroll('.treat .list'); break;
     case 'retake': startTake(); return;
     case 'filt': S.filt = v; resetScroll('.treat .list'); break;
-    case 'tsel': { const i = +v; if (S.filt === 'all') tOn(i) ? tDrop(i) : S.sel.add(i); else S.sel.has(i) ? S.sel.delete(i) : S.sel.add(i); break; }
-    case 'selall': { const vis = visibleIdx(), all = S.filt === 'all', allOn = vis.every(tOn); vis.forEach(i => allOn ? (all ? tDrop(i) : S.sel.delete(i)) : (tOn(i) || S.sel.add(i))); break; }
+    case 'tsel': { const k = keyOf(+v); S.sel.has(k) ? S.sel.delete(k) : S.sel.add(k); break; }
+    case 'selall': { const vis = visibleIdx(), allOn = vis.every(tOn); vis.forEach(i => allOn ? S.sel.delete(keyOf(i)) : S.sel.add(keyOf(i))); break; }
     case 'toreport': if (!S.rep) S.rep = snap(); S.scr = 'report'; S.rfilt = 'all'; resetScroll('.report .body'); break;
-    case 'go': S.enl = null; S.scr = v; if (v === 'report') resetScroll('.report .body', true); break;
+    case 'go': S.enl = null; all('.share').forEach(x => { x.classList.remove('bad'); x.querySelector('.sent').classList.remove('on'); }); S.scr = v; if (v === 'report') resetScroll('.report .body', true); break;
     case 'rf': S.rfilt = v; render(); jumpTo(v); return;
     case 'enl': S.enl = v; break;
     case 'enlx': S.enl = null; break;
     case 'noop': return;
-    case 'send': toast('Report sent to your email'); return;
+    case 'send': { // like Full Face's Get Report page: inline error for a bad address, a short "Sent" notice on success (Monic 2026-12-18)
+      const sh = el.closest('.share'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sh.querySelector('.em input').value.trim());
+      all('.share').forEach(x => { x.classList.toggle('bad', !ok); x.querySelector('.sent').classList.toggle('on', ok); });
+      clearTimeout(sentT); if (ok) sentT = setTimeout(() => all('.share .sent').forEach(x => x.classList.remove('on')), 2500);
+      return; }
     case 'print': toast('Sending report to printer…'); return;
   }
   render();
