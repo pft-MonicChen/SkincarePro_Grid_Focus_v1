@@ -426,10 +426,10 @@ function render() {
     sec.querySelectorAll('.szl').forEach(s => { s.textContent = z.toUpperCase(); });
     sec.querySelectorAll('.ccard').forEach(cd => {
       // a treatment is listed under every concern it matched, each with that concern's rule line (PM 2026-12-21, D-49);
-      // Skin Overview lists it once, with one rule line per matched concern (Figma 18449:7867, Monic 2026-12-23)
+      // Skin Overview lists it once, with all matched concerns in one "Recommended for …" sentence (Figma 18449:7867, PM 2026-12-23)
       const c = cd.dataset.c, seen = new Set();
       const picked = LIST.filter(e => R.sel.includes(e[0]) && (c === 'overall' ? !seen.has(e[0]) && seen.add(e[0]) : e[1] === c));
-      const rules = e => (c === 'overall' ? LIST.filter(x => x[0] === e[0]) : [e]).map(x => `<div class="tm">${x[2]}</div>`).join('');
+      const rules = e => `<div class="tm">Recommended for ${(c === 'overall' ? LIST.filter(x => x[0] === e[0]) : [e]).map(x => x[2].replace('Recommended for ', '')).join(', ')}</div>`;  // Figma 18449:7867 (2026-12-23): one sentence, wraps
       cd.querySelector('.rows').innerHTML = picked.length ? picked.map(e => { const t = TR[e[0]]; return `<div class="tr2"><div class="th"><img src="${A}${t[2]}.jpg" alt=""></div><div class="ti"><div class="tn">${t[0]}</div><div class="td">${t[1]}</div>${rules(e)}</div></div>`; }).join('')
         : `<div class="tr2 none"><div class="ti"><div class="tn">No recommended treatments</div></div></div>`;
     });
