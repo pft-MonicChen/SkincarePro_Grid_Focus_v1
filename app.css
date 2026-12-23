@@ -597,7 +597,7 @@ img{display:block}
 .cv-p .tr2 .th,.cv-l .tr2 .th{width:112px;height:112px;border-radius:12px}
 .cv-p .tr2 .ti,.cv-l .tr2 .ti{gap:6px}
 .cv-p .tr2 .tn,.cv-l .tr2 .tn{font-size:26px;line-height:31px}
-.cv-p .tr2 .td,.cv-l .tr2 .td{font-size:20px;line-height:24px}
+.cv-p .tr2 .td,.cv-l .tr2 .td{font-size:20px;line-height:24px;min-height:48px}
 .cv-p .tr2 .tm,.cv-l .tr2 .tm{font-size:20px;line-height:24px}
 .cv-p .disc,.cv-l .disc{font-size:24px;line-height:35px;margin-top:50px}
 .cv-p .report .pwb,.cv-l .report .pwb{width:308px;height:42px;margin:50px auto 0;display:block}
@@ -636,7 +636,7 @@ img{display:block}
 .cv-m .tr2 .th{width:50px;height:50px;border-radius:6px}
 .cv-m .tr2 .ti{gap:4px}
 .cv-m .tr2 .tn{font-size:16px;line-height:19px}
-.cv-m .tr2 .td{font-size:14px;line-height:17px}
+.cv-m .tr2 .td{font-size:14px;line-height:17px;min-height:34px}
 .cv-m .tr2 .tm{font-size:14px;line-height:17px}
 .cv-m .disc{font-size:13px;line-height:18px;margin-top:20px}
 .cv-m .report .pwb{width:139px;height:19px;margin:20px auto 0}
