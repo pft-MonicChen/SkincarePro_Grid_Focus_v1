@@ -120,7 +120,7 @@ function landing(cv) {
     <div class="row2"><div class="ob"><img src="${A}ico_skincarepro_add.png" alt="">Add</div><div class="ob"><img src="${A}ico_skincarepro_magnifier.png" alt="">Search</div></div>
     <div class="or"><i></i>OR<i></i></div>
     <div class="btns"><div class="bk">Try Out Skin Detection</div><div class="bk">Try Out Aesthetic Simulation</div>
-      <button class="bk w tap" data-act="start">Try Out Grid-Focus Analysis</button>
+      <button class="bk tap" data-act="start">Try Out Grid-Focus Analysis</button>
       <div class="terms">By clicking “Try Out Skin Detection” button, you agree with our <u>Terms of Service</u> and <u>Privacy Policy</u></div></div>
     ${pw}
     <i class="hint h-land" style="left:${hint[0]}px;top:${hint[1]}px"><i></i></i>
@@ -199,7 +199,7 @@ function detect(cv) {
     ${sbar(cv, cv === 'm')}${hbtns(cv)}
     ${circles}
     <button class="vmb tap" data-act="dd" aria-label="Display mode" ${ab(...d.vm)}><span class="vl"></span>${CHEV}</button>
-    <div class="lg"><div class="pill"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[1]}px">10</div><div class="bar" style="left:${d.sc[2]}px;top:${d.sc[3]}px"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[4]}px">0</div></div>
+    <div class="lg"><div class="pill"><i></i><span></span></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[1]}px">10</div><div class="bar" style="left:${d.sc[2]}px;top:${d.sc[3]}px"></div><div class="sc" style="left:${d.sc[0]}px;top:${d.sc[4]}px">0</div></div>
     <div class="dd" style="left:${d.dd[0]}px;top:${d.dd[1]}px;width:${d.dd[2]}px">${dd}</div>
     <div class="ctl">
       ${d.cb ? `<button class="cbtn tap" data-act="coord" ${ab(d.cb[0], d.cb[1], d.cb[2], d.cb[2])}><img src="${A}btn_skincare_coordinates.png" alt=""></button>
@@ -363,7 +363,7 @@ function render() {
     if (!sizeChanged) paintCells(sec);
     sec.querySelectorAll('.cc').forEach(c => { const on = c.dataset.v === S.con; c.querySelector('.o').style.background = on ? CC[c.dataset.v] : 'rgba(255,255,255,.15)'; });
     sec.querySelectorAll('.cs-v').forEach(v => { v.textContent = live(v.dataset.c) ? f1(avg(v.dataset.c)) : '–'; });
-    const pill = sec.querySelector('.lg .pill'); pill.textContent = CN[S.con]; pill.style.background = CC[S.con];
+    const pill = sec.querySelector('.lg .pill'); pill.querySelector('span').textContent = CN[S.con]; pill.querySelector('i').style.background = CC[S.con]; // v53: the accent bar carries the concern colour, not the label fill
     sec.querySelector('.dd').classList.toggle('on', S.dd);
     const vmb = sec.querySelector('.vmb'); vmb.classList.toggle('open', S.dd); vmb.querySelector('.vl').textContent = MODES.find(m => m[0] === S.mode)[1];
     sec.querySelectorAll('.dd .it').forEach(it => it.classList.toggle('sel', it.dataset.v === S.mode));
