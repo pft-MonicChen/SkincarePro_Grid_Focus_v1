@@ -265,7 +265,7 @@ img{display:block}
 .lg{position:absolute;inset:0;pointer-events:none;z-index:3}
 .cv-p .lg .pill,.cv-l .lg .pill{height:76px;padding:18px 25px;gap:10px;font-size:32px;line-height:38px;border-radius:38px 0 0 38px;background:rgba(255,255,255,.15);text-shadow:0 1px 4px rgba(255,255,255,.66)}
 .cv-p .lg .pill i,.cv-l .lg .pill i{width:6px;height:30px;border-radius:3px}
-.cv-p .lg .pill{top:173px}.cv-l .lg .pill{top:161px}
+.cv-p .lg .pill{top:181px}.cv-l .lg .pill{top:159px}/* v54: header bottom (163 / 141) + 18 */
 .cv-p .lg .sc,.cv-l .lg .sc{width:83px;font-size:28px;line-height:30px;font-weight:700}
 .cv-p .lg .bar,.cv-l .lg .bar{width:48px;height:300px;border-radius:10px}
 .cv-m .lg .pill{top:124px;height:38px;padding:8px 10px;gap:5px;font-size:14px;line-height:17px;border-radius:19px 0 0 19px;background:rgba(255,255,255,.5);text-shadow:0 0 1px rgba(255,255,255,.66)}
